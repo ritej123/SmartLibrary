@@ -1,0 +1,35 @@
+@{
+    ViewData["Title"] = "Espace membre";
+}
+
+<div class="space-shell">
+    <section class="space-banner" aria-labelledby="membre-title">
+        <div>
+            <p class="space-eyebrow"><i class="ph-duotone ph-bookmark-simple me-1" aria-hidden="true"></i> BiblioApp · Membre</p>
+            <h1 id="membre-title">Espace membre</h1>
+            <p>Vous êtes connecté avec le rôle Membre. Accédez directement au catalogue de la bibliothèque.</p>
+        </div>
+        <a asp-controller="Livres" asp-action="Index" class="btn rose-btn-white">
+            <i class="ph-duotone ph-books" aria-hidden="true"></i>
+            <span>Voir le catalogue</span>
+        </a>
+    </section>
+
+    <div class="rose-bento-grid">
+        <article class="rose-feature-card">
+            <span class="rose-icon-badge"><i class="ph-duotone ph-book-open" aria-hidden="true"></i></span>
+            <h2>Découverte</h2>
+            <p>Consultez les nouveautés et vérifiez en un coup d’œil les exemplaires disponibles en rayon.</p>
+        </article>
+        <article class="rose-feature-card">
+            <span class="rose-icon-badge"><i class="ph-duotone ph-grid-four" aria-hidden="true"></i></span>
+            <h2>Vue grille ou tableau</h2>
+            <p>Personnalisez l’affichage du catalogue selon vos préférences de navigation.</p>
+        </article>
+        <article class="rose-feature-card">
+            <span class="rose-icon-badge"><i class="ph-duotone ph-lock" aria-hidden="true"></i></span>
+            <h2>Compte personnel</h2>
+            <p>Accédez sereinement à votre espace avec une authentification protégée.</p>
+        </article>
+    </div>
+</div>

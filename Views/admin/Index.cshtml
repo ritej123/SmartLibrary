@@ -1,0 +1,162 @@
+@model AdminDashboardViewModel
+@using System.Globalization
+@{
+    ViewData["Title"] = "Espace Admin";
+    var userName = User.Identity?.Name ?? "Administrateur";
+    var nameParts = userName.Split(new[] { '@', '.', ' ', '-', '_' }, StringSplitOptions.RemoveEmptyEntries);
+    var initials = string.Concat(nameParts.Take(2).Select(part => char.ToUpperInvariant(part[0])));
+    var today = DateTime.Today.ToString("dddd d MMMM yyyy", CultureInfo.GetCultureInfo("fr-FR"));
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+}
+
+<div class="admin-dashboard admin-home-dashboard">
+    <section class="admin-hero" aria-labelledby="admin-title">
+        <div class="admin-hero-content">
+            <p class="admin-hero-eyebrow"><i class="ph-duotone ph-sparkle" aria-hidden="true"></i> BiblioApp · Charte Rose</p>
+            <h1 id="admin-title">Espace Admin</h1>
+            <div class="admin-welcome">
+                <span class="admin-avatar admin-avatar-hero" aria-hidden="true">@(string.IsNullOrEmpty(initials) ? "A" : initials)</span>
+                <p class="admin-hero-welcome">Bienvenue, <strong>@userName</strong></p>
+            </div>
+        </div>
+        <div class="admin-hero-aside">
+            <p class="admin-current-date"><i class="ph-duotone ph-calendar" aria-hidden="true"></i> @today</p>
+            <a asp-controller="Livres" asp-action="Create" class="btn admin-hero-action"><i class="ph-duotone ph-plus-circle" aria-hidden="true"></i> Ajouter un livre</a>
+        </div>
+    </section>
+
+    <section class="admin-stats-section" aria-label="Statistiques de la bibliothèque">
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-xl-4 g-3">
+            <div class="col">
+                <article class="admin-stat-card admin-stat-books h-100">
+                    <span class="admin-stat-icon"><i class="ph-duotone ph-book-open" aria-hidden="true"></i></span>
+                    <div class="admin-stat-copy"><span class="admin-stat-value" data-count-up="@Model.TotalBooks">@Model.TotalBooks.ToString("N0", CultureInfo.GetCultureInfo("fr-FR"))</span><span class="admin-stat-label">Livres au catalogue</span></div>
+                </article>
+            </div>
+            <div class="col">
+                <article class="admin-stat-card admin-stat-members h-100">
+                    <span class="admin-stat-icon"><i class="ph-duotone ph-users-three" aria-hidden="true"></i></span>
+                    <div class="admin-stat-copy"><span class="admin-stat-value" data-count-up="@Model.TotalMembers">@Model.TotalMembers.ToString("N0", CultureInfo.GetCultureInfo("fr-FR"))</span><span class="admin-stat-label">Comptes membres</span></div>
+                </article>
+            </div>
+            <div class="col">
+                <article class="admin-stat-card admin-stat-available h-100">
+                    <span class="admin-stat-icon"><i class="ph-duotone ph-bookmark-simple" aria-hidden="true"></i></span>
+                    <div class="admin-stat-copy"><span class="admin-stat-value" data-count-up="@Model.AvailableCopies">@Model.AvailableCopies.ToString("N0", CultureInfo.GetCultureInfo("fr-FR"))</span><span class="admin-stat-label">Exemplaires disponibles</span></div>
+                </article>
+            </div>
+            <div class="col">
+                <article class="admin-stat-card admin-stat-copies h-100">
+                    <span class="admin-stat-icon"><i class="ph-duotone ph-stack" aria-hidden="true"></i></span>
+                    <div class="admin-stat-copy"><span class="admin-stat-value" data-count-up="@Model.TotalCopies">@Model.TotalCopies.ToString("N0", CultureInfo.GetCultureInfo("fr-FR"))</span><span class="admin-stat-label">Exemplaires au total</span></div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="admin-content-section" aria-labelledby="admin-quick-access-title">
+        <div class="admin-section-heading">
+            <div><h2 id="admin-quick-access-title">Accès rapide</h2><p>Les pôles principaux pour administrer votre bibliothèque.</p></div>
+        </div>
+        <div class="row row-cols-1 row-cols-md-2 g-4 admin-access-grid">
+            <div class="col d-flex">
+                <article class="card admin-card h-100 w-100">
+                    <div class="admin-card-ribbon is-books">
+                        <span>Collection</span>
+                        <i class="ph-duotone ph-books" aria-hidden="true"></i>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Livres</h3>
+                        <p class="card-text">Consultez le catalogue, suivez les disponibilités et enrichissez la collection.</p>
+                        <a asp-controller="Livres" asp-action="Index" class="admin-card-link">Gérer les livres <i class="ph-duotone ph-arrow-right" aria-hidden="true"></i></a>
+                    </div>
+                </article>
+            </div>
+            <div class="col d-flex">
+                <article class="card admin-card h-100 w-100">
+                    <div class="admin-card-ribbon is-members">
+                        <span>Communauté</span>
+                        <i class="ph-duotone ph-users-three" aria-hidden="true"></i>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Membres</h3>
+                        <p class="card-text">Gérez les comptes, vérifiez les rôles et administrez les accès des membres.</p>
+                        <a asp-controller="Membres" asp-action="Index" class="admin-card-link">Gérer les membres <i class="ph-duotone ph-arrow-right" aria-hidden="true"></i></a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="admin-content-section" aria-label="Activité récente">
+        <div class="row g-4">
+            <div class="col-lg-6">
+                <article class="admin-panel h-100">
+                    <div class="admin-panel-heading">
+                        <div><h2>Derniers livres ajoutés</h2><p>Les ouvrages les plus récemment enregistrés.</p></div>
+                        <a asp-controller="Livres" asp-action="Index" class="admin-panel-link">Tous les livres <i class="ph-duotone ph-arrow-up-right" aria-hidden="true"></i></a>
+                    </div>
+                    @if (Model.LatestBooks.Count == 0)
+                    {
+                        <p class="admin-empty-state">Aucun livre n’est encore enregistré.</p>
+                    }
+                    else
+                    {
+                        <ul class="admin-activity-list">
+                            @foreach (var book in Model.LatestBooks)
+                            {
+                                var initial = string.IsNullOrWhiteSpace(book.Title) ? "L" : char.ToUpperInvariant(book.Title.Trim()[0]).ToString();
+                                <li class="admin-book-row">
+                                    <span class="book-monogram" aria-hidden="true">@initial</span>
+                                    <div class="admin-activity-copy"><strong>@book.Title</strong><span>@book.Author</span></div>
+                                    <span class="admin-status @(book.IsAvailable ? "is-available" : "is-unavailable")">@(book.IsAvailable ? "Disponible" : "Indisponible")</span>
+                                </li>
+                            }
+                        </ul>
+                    }
+                </article>
+            </div>
+            <div class="col-lg-6">
+                <article class="admin-panel h-100">
+                    <div class="admin-panel-heading">
+                        <div><h2>Membres inscrits</h2><p>Comptes enregistrés triés par adresse e-mail.</p></div>
+                        <a asp-controller="Membres" asp-action="Index" class="admin-panel-link">Tous les membres <i class="ph-duotone ph-arrow-up-right" aria-hidden="true"></i></a>
+                    </div>
+                    @if (Model.Members.Count == 0)
+                    {
+                        <p class="admin-empty-state">Aucun membre n’est encore enregistré.</p>
+                    }
+                    else
+                    {
+                        <ul class="admin-activity-list">
+                            @foreach (var member in Model.Members)
+                            {
+                                <li class="admin-member-row">
+                                    <span class="admin-avatar admin-avatar-member" aria-hidden="true">@member.Initials</span>
+                                    <div class="admin-activity-copy"><strong>@member.Name</strong><span>@member.Email</span></div>
+                                </li>
+                            }
+                        </ul>
+                    }
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="admin-content-section" aria-labelledby="admin-actions-title">
+        <div class="admin-section-heading"><div><h2 id="admin-actions-title">Actions rapides</h2><p>Accédez directement aux tâches courantes.</p></div></div>
+        <div class="admin-quick-actions">
+            <a asp-controller="Livres" asp-action="Create" class="admin-quick-action"><i class="ph-duotone ph-plus-circle" aria-hidden="true"></i><span>Ajouter un livre</span><i class="ph-duotone ph-arrow-up-right admin-quick-arrow" aria-hidden="true"></i></a>
+            <a asp-controller="Membres" asp-action="Create" class="admin-quick-action"><i class="ph-duotone ph-user-plus" aria-hidden="true"></i><span>Ajouter un membre</span><i class="ph-duotone ph-arrow-up-right admin-quick-arrow" aria-hidden="true"></i></a>
+            <a asp-controller="Livres" asp-action="Index" class="admin-quick-action"><i class="ph-duotone ph-books" aria-hidden="true"></i><span>Consulter le catalogue</span><i class="ph-duotone ph-arrow-up-right admin-quick-arrow" aria-hidden="true"></i></a>
+            <a asp-controller="Membres" asp-action="Index" class="admin-quick-action"><i class="ph-duotone ph-user-gear" aria-hidden="true"></i><span>Gérer les membres</span><i class="ph-duotone ph-arrow-up-right admin-quick-arrow" aria-hidden="true"></i></a>
+        </div>
+    </section>
+</div>
+
+@section Scripts {
+    <script src="~/js/admin.js" asp-append-version="true"></script>
+}

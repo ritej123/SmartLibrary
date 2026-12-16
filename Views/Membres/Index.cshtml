@@ -1,0 +1,102 @@
+@model IEnumerable<MembreListItemViewModel>
+@{
+    ViewData["Title"] = "Gestion des membres";
+    var membresList = Model.ToList();
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+}
+
+<div class="admin-dashboard management-dashboard">
+    <section class="management-hero" aria-labelledby="management-title">
+        <div class="management-hero-content">
+            <p class="admin-hero-eyebrow"><i class="ph-duotone ph-users-three" aria-hidden="true"></i> Bibliothèque · Administration</p>
+            <h1 id="management-title"><i class="ph-duotone ph-users-three" aria-hidden="true"></i> Gestion des membres</h1>
+            <p>Gérez les comptes et consultez leur rôle et leur état en direct.</p>
+        </div>
+        <a asp-controller="Admin" asp-action="Index" class="btn management-back-link"><i class="ph-duotone ph-arrow-left" aria-hidden="true"></i> Retour à l’Espace Admin</a>
+    </section>
+
+    @if (TempData["SuccessMessage"] is string successMessage)
+    {
+        <div class="alert alert-success" role="alert">@successMessage</div>
+    }
+    @if (TempData["ErrorMessage"] is string errorMessage)
+    {
+        <div class="alert alert-danger" role="alert">@errorMessage</div>
+    }
+
+    <section aria-label="Liste des membres" data-filter-scope="members">
+        <div class="management-list-toolbar">
+            <div>
+                <h2 class="management-section-title">
+                    Membres
+                    <span class="management-count-badge" data-result-count>@membresList.Count</span>
+                </h2>
+                <p class="management-section-subtitle">Comptes et accès à la bibliothèque.</p>
+            </div>
+            <div class="management-toolbar-actions">
+                <label class="management-search">
+                    <i class="ph-duotone ph-magnifying-glass" aria-hidden="true"></i>
+                    <input type="search" class="form-control" data-live-search="members" placeholder="Rechercher un membre..." aria-label="Rechercher un membre" />
+                </label>
+                <a asp-action="Create" class="btn btn-primary management-primary-button"><i class="ph-duotone ph-user-plus" aria-hidden="true"></i> Ajouter un membre</a>
+            </div>
+        </div>
+
+        <div class="management-filter-bar">
+            <div class="management-filter-pills" role="group" aria-label="Filtrer par état">
+                <button type="button" class="management-filter-pill is-active" data-status-filter="all">Tous</button>
+                <button type="button" class="management-filter-pill" data-status-filter="available">Actifs</button>
+                <button type="button" class="management-filter-pill" data-status-filter="unavailable">Bloqués</button>
+            </div>
+        </div>
+
+        <div class="management-table-card">
+            <div class="table-responsive">
+                <table class="table management-table align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>Email</th>
+                            <th>Rôle</th>
+                            <th>État</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    @foreach (var membre in membresList)
+                    {
+                        var statusValue = membre.IsLockedOut ? "unavailable" : "available";
+                        var searchText = $"{membre.Email} {membre.Role}".ToLowerInvariant();
+                        <tr data-filter-item data-status="@statusValue" data-search="@searchText">
+                            <td class="management-emphasis">@membre.Email</td>
+                            <td>@membre.Role</td>
+                            <td><span class="management-status @(membre.IsLockedOut ? "is-unavailable" : "is-available")">@(membre.IsLockedOut ? "Bloqué" : "Actif")</span></td>
+                            <td>
+                                <div class="management-actions">
+                                    <a asp-action="Edit" asp-route-id="@membre.UserId" class="btn management-action management-action-edit"><i class="ph-duotone ph-pencil-simple" aria-hidden="true"></i><span>Modifier</span></a>
+                                    <a asp-action="Delete" asp-route-id="@membre.UserId" class="btn management-action management-action-delete"><i class="ph-duotone ph-trash" aria-hidden="true"></i><span>Supprimer</span></a>
+                                    @if (membre.IsLockedOut)
+                                    {
+                                        <form asp-action="Debloquer" asp-route-id="@membre.UserId" method="post" class="d-inline management-inline-form">
+                                            <button type="submit" class="btn management-action management-action-unlock"><i class="ph-duotone ph-lock-open" aria-hidden="true"></i><span>Débloquer</span></button>
+                                        </form>
+                                    }
+                                    else
+                                    {
+                                        <form asp-action="Bloquer" asp-route-id="@membre.UserId" method="post" class="d-inline management-inline-form">
+                                            <button type="submit" class="btn management-action management-action-lock"><i class="ph-duotone ph-lock" aria-hidden="true"></i><span>Bloquer</span></button>
+                                        </form>
+                                    }
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <p class="management-empty-filter d-none" data-empty-filter>Aucun membre ne correspond à votre recherche.</p>
+    </section>
+</div>

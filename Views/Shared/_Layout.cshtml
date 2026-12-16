@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#be185d" />
+    <title>@ViewData["Title"] - BiblioApp</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@@phosphor-icons/web@2.1.2/src/duotone/style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/BiblioApp.styles.css" asp-append-version="true" />
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body class="rose-app-body">
+    @{
+        var hideSidebar = ViewData["HideSidebar"] is true;
+    }
+    <div class="rose-layout @(hideSidebar ? "rose-layout-no-sidebar" : "")">
+        @if (!hideSidebar)
+        {
+        <aside class="rose-sidebar offcanvas-lg offcanvas-start" tabindex="-1" id="roseSidebar" aria-label="Menu principal">
+            <div class="rose-sidebar-head">
+                <a class="rose-brand" asp-area="" asp-controller="Home" asp-action="Index">
+                    <span class="rose-brand-mark"><i class="ph-duotone ph-book-open" aria-hidden="true"></i></span>
+                    <span class="rose-brand-text">
+                        <strong>BiblioApp</strong>
+                        
+                    </span>
+                </a>
+                <button type="button" class="btn-close btn-close-white d-lg-none" data-bs-dismiss="offcanvas" data-bs-target="#roseSidebar" aria-label="Fermer le menu"></button>
+            </div>
+
+            <nav class="rose-nav" aria-label="Navigation principale">
+                <p class="rose-nav-section">Exploration</p>
+                <a class="rose-nav-link" asp-area="" asp-controller="Home" asp-action="Index">
+                    <i class="ph-duotone ph-compass" aria-hidden="true"></i>
+                    <span>Accueil</span>
+                </a>
+                <a class="rose-nav-link" asp-area="" asp-controller="Livres" asp-action="Index">
+                    <i class="ph-duotone ph-books" aria-hidden="true"></i>
+                    <span>Catalogue</span>
+                </a>
+
+                @if (User.IsInRole("Admin") || User.IsInRole("Bibliothecaire") || User.IsInRole("Lecteur") || User.IsInRole("Membre"))
+                {
+                    <p class="rose-nav-section">Mon espace</p>
+                }
+
+                @if (User.IsInRole("Admin"))
+                {
+                    <a class="rose-nav-link" asp-controller="Admin" asp-action="Index">
+                        <i class="ph-duotone ph-squares-four" aria-hidden="true"></i>
+                        <span>Espace Admin</span>
+                    </a>
+                    <a class="rose-nav-link" asp-controller="Membres" asp-action="Index">
+                        <i class="ph-duotone ph-users-three" aria-hidden="true"></i>
+                        <span>Membres</span>
+                    </a>
+                }
+                @if (User.IsInRole("Bibliothecaire"))
+                {
+                    <a class="rose-nav-link" asp-controller="Bibliothecaire" asp-action="Index">
+                        <i class="ph-duotone ph-stack" aria-hidden="true"></i>
+                        <span>Inventaire</span>
+                    </a>
+                    <a class="rose-nav-link" asp-controller="Bibliothecaire" asp-action="Emprunts">
+                        <i class="ph-duotone ph-arrows-left-right" aria-hidden="true"></i>
+                        <span>Emprunts</span>
+                    </a>
+                }
+                @if (User.IsInRole("Lecteur"))
+                {
+                    <a class="rose-nav-link" asp-controller="Lecteur" asp-action="Index">
+                        <i class="ph-duotone ph-book-bookmark" aria-hidden="true"></i>
+                        <span>Espace Lecteur</span>
+                    </a>
+                }
+                @if (User.IsInRole("Membre"))
+                {
+                    <a class="rose-nav-link" asp-controller="Membre" asp-action="Index">
+                        <i class="ph-duotone ph-bookmark-simple" aria-hidden="true"></i>
+                        <span>Espace Membre</span>
+                    </a>
+                }
+            </nav>
+
+            <div class="rose-sidebar-foot">
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <div class="rose-user-card">
+                        <span class="rose-user-avatar" aria-hidden="true">
+                            <i class="ph-duotone ph-user-circle"></i>
+                        </span>
+                        <div class="rose-user-meta">
+                            <strong>Session active</strong>
+                            <small>@User.Identity.Name</small>
+                        </div>
+                    </div>
+                    <form asp-controller="Account" asp-action="Logout" method="post" class="d-grid">
+                        <button type="submit" class="btn rose-logout-btn">
+                            <i class="ph-duotone ph-sign-out" aria-hidden="true"></i>
+                            <span>Déconnexion</span>
+                        </button>
+                    </form>
+                }
+                else
+                {
+                    <a class="btn rose-login-cta w-100" asp-controller="Account" asp-action="Login">
+                        <i class="ph-duotone ph-sign-in" aria-hidden="true"></i>
+                        <span>Connexion</span>
+                    </a>
+                }
+            </div>
+        </aside>
+        }
+
+        <div class="rose-workspace">
+            <header class="rose-topbar">
+                <div class="rose-topbar-left">
+                    <button class="btn rose-menu-toggle d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#roseSidebar" aria-controls="roseSidebar" aria-label="Ouvrir le menu">
+                        <i class="ph-duotone ph-list" aria-hidden="true"></i>
+                    </button>
+                    <div class="rose-page-crumb">
+                        <span class="rose-crumb-dot" aria-hidden="true"></span>
+                        <span>@ViewData["Title"]</span>
+                    </div>
+                </div>
+                <div class="rose-topbar-right">
+                    <a asp-controller="Livres" asp-action="Index" class="rose-topbar-pill">
+                        <i class="ph-duotone ph-sparkle" aria-hidden="true"></i>
+                        <span>Catalogue</span>
+                    </a>
+                </div>
+            </header>
+
+            <main role="main" class="rose-main">
+                @RenderBody()
+            </main>
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

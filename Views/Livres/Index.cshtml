@@ -1,0 +1,144 @@
+@model IEnumerable<BiblioApp.Models.Livre>
+@{
+    ViewData["Title"] = "Catalogue des livres";
+    var livresList = Model.ToList();
+    var searchQuery = ViewData["SearchQuery"] as string ?? "";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+}
+
+<div class="admin-dashboard management-dashboard">
+    <section class="management-hero" aria-labelledby="management-title">
+        <div class="management-hero-content">
+            <p class="admin-hero-eyebrow"><i class="ph-duotone ph-book-open" aria-hidden="true"></i> Bibliothèque · Collection</p>
+            <h1 id="management-title"><i class="ph-duotone ph-books" aria-hidden="true"></i> Catalogue des livres</h1>
+            <p>Explorez les ouvrages, filtrez les disponibilités et gérez votre fonds documentaire.</p>
+        </div>
+        @if (User.IsInRole("Admin"))
+        {
+            <a asp-controller="Admin" asp-action="Index" class="btn management-back-link"><i class="ph-duotone ph-arrow-left" aria-hidden="true"></i> Retour à l’Espace Admin</a>
+        }
+        else if (User.IsInRole("Bibliothecaire"))
+        {
+            <a asp-controller="Bibliothecaire" asp-action="Index" class="btn management-back-link"><i class="ph-duotone ph-arrow-left" aria-hidden="true"></i> Retour à l’inventaire</a>
+        }
+        else
+        {
+            <a asp-controller="Home" asp-action="Index" class="btn management-back-link"><i class="ph-duotone ph-arrow-left" aria-hidden="true"></i> Retour à l’accueil</a>
+        }
+    </section>
+
+    <section aria-label="Catalogue des livres" data-filter-scope="books">
+        <div class="management-list-toolbar">
+            <div>
+                <h2 class="management-section-title">
+                    Catalogue
+                    <span class="management-count-badge" data-result-count>@livresList.Count</span>
+                </h2>
+                <p class="management-section-subtitle">Recherchez par titre, auteur, année ou ISBN.</p>
+            </div>
+            <div class="management-toolbar-actions">
+                <form asp-action="Index" method="get" class="management-search-form">
+                    <label class="management-search">
+                        <i class="ph-duotone ph-magnifying-glass" aria-hidden="true"></i>
+                        <input type="search" name="q" value="@searchQuery" class="form-control" data-live-search="books" placeholder="Rechercher un livre..." aria-label="Rechercher un livre" />
+                    </label>
+                    <button type="submit" class="btn management-search-submit">Rechercher</button>
+                </form>
+                @if (User.IsInRole("Admin"))
+                {
+                    <a asp-action="Create" class="btn btn-primary management-primary-button"><i class="ph-duotone ph-plus-circle" aria-hidden="true"></i> Ajouter un livre</a>
+                }
+            </div>
+        </div>
+
+        <div class="management-filter-bar">
+            <div class="management-filter-pills" role="group" aria-label="Filtrer par disponibilité">
+                <button type="button" class="management-filter-pill is-active" data-status-filter="all">Tous</button>
+                <button type="button" class="management-filter-pill" data-status-filter="available">Disponibles</button>
+                <button type="button" class="management-filter-pill" data-status-filter="unavailable">Indisponibles</button>
+            </div>
+            <div class="management-view-toggle" role="group" aria-label="Mode d'affichage">
+                <button type="button" class="management-view-btn is-active" data-view-mode="grid"><i class="ph-duotone ph-grid-four" aria-hidden="true"></i> Grille</button>
+                <button type="button" class="management-view-btn" data-view-mode="table"><i class="ph-duotone ph-table" aria-hidden="true"></i> Tableau</button>
+            </div>
+        </div>
+
+        <div class="books-card-grid" data-view-panel="grid">
+            @foreach (var l in livresList)
+            {
+                var statusValue = l.Disponible ? "available" : "unavailable";
+                var searchText = $"{l.Titre} {l.Auteur} {l.AnneePublication} {l.ISBN}".ToLowerInvariant();
+                var initial = string.IsNullOrWhiteSpace(l.Titre) ? "L" : char.ToUpperInvariant(l.Titre.Trim()[0]).ToString();
+                <article class="book-glass-card" data-filter-item data-status="@statusValue" data-search="@searchText">
+                    <div class="book-glass-top">
+                        <span class="book-monogram book-monogram-lg" aria-hidden="true">@initial</span>
+                        <div class="book-glass-meta">
+                            <span class="management-status @(l.Disponible ? "is-available" : "is-unavailable")">@(l.Disponible ? "Disponible" : "Indisponible")</span>
+                            <h3>@l.Titre</h3>
+                            <p class="book-glass-author">@l.Auteur</p>
+                        </div>
+                    </div>
+                    <div class="book-glass-specs">
+                        <span><i class="ph-duotone ph-calendar" aria-hidden="true"></i> @(l.AnneePublication?.ToString() ?? "—")</span>
+                        <span><i class="ph-duotone ph-barcode" aria-hidden="true"></i> @(string.IsNullOrWhiteSpace(l.ISBN) ? "Sans ISBN" : l.ISBN)</span>
+                        <span><i class="ph-duotone ph-stack" aria-hidden="true"></i> @l.NombreDisponibles / @l.NombreExemplaires disp.</span>
+                    </div>
+                    <div class="management-actions">
+                        <a asp-action="Details" asp-route-id="@l.Id" class="btn management-action management-action-details"><i class="ph-duotone ph-eye" aria-hidden="true"></i><span>Détails</span></a>
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <a asp-action="Edit" asp-route-id="@l.Id" class="btn management-action management-action-edit"><i class="ph-duotone ph-pencil-simple" aria-hidden="true"></i><span>Modifier</span></a>
+                            <a asp-action="Delete" asp-route-id="@l.Id" class="btn management-action management-action-delete"><i class="ph-duotone ph-trash" aria-hidden="true"></i><span>Supprimer</span></a>
+                        }
+                    </div>
+                </article>
+            }
+        </div>
+
+        <div class="management-table-card d-none" data-view-panel="table">
+            <div class="table-responsive">
+                <table class="table management-table align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>@Html.DisplayNameFor(m => m.Titre)</th>
+                            <th>@Html.DisplayNameFor(m => m.Auteur)</th>
+                            <th>@Html.DisplayNameFor(m => m.AnneePublication)</th>
+                            <th>@Html.DisplayNameFor(m => m.ISBN)</th>
+                            <th>@Html.DisplayNameFor(m => m.Disponible)</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var l in livresList)
+                        {
+                            var statusValue = l.Disponible ? "available" : "unavailable";
+                            var searchText = $"{l.Titre} {l.Auteur} {l.AnneePublication} {l.ISBN}".ToLowerInvariant();
+                            <tr data-filter-item data-status="@statusValue" data-search="@searchText">
+                                <td class="management-emphasis">@l.Titre</td>
+                                <td>@l.Auteur</td>
+                                <td>@l.AnneePublication</td>
+                                <td>@l.ISBN</td>
+                                <td><span class="management-status @(l.Disponible ? "is-available" : "is-unavailable")">@(l.Disponible ? "Oui" : "Non")</span></td>
+                                <td>
+                                    <div class="management-actions">
+                                        <a asp-action="Details" asp-route-id="@l.Id" class="btn management-action management-action-details"><i class="ph-duotone ph-eye" aria-hidden="true"></i><span>Détails</span></a>
+                                        @if (User.IsInRole("Admin"))
+                                        {
+                                            <a asp-action="Edit" asp-route-id="@l.Id" class="btn management-action management-action-edit"><i class="ph-duotone ph-pencil-simple" aria-hidden="true"></i><span>Modifier</span></a>
+                                            <a asp-action="Delete" asp-route-id="@l.Id" class="btn management-action management-action-delete"><i class="ph-duotone ph-trash" aria-hidden="true"></i><span>Supprimer</span></a>
+                                        }
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <p class="management-empty-filter d-none" data-empty-filter>Aucun ouvrage ne correspond à votre recherche.</p>
+    </section>
+</div>

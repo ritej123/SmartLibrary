@@ -1,0 +1,37 @@
+@model Microsoft.AspNetCore.Identity.IdentityUser
+@{
+    ViewData["Title"] = "Supprimer un membre";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+}
+
+<div class="admin-dashboard management-dashboard">
+    <section class="management-hero" aria-labelledby="management-title">
+        <div class="management-hero-content">
+            <p class="admin-hero-eyebrow"><i class="ph-duotone ph-users-three" aria-hidden="true"></i> Bibliothèque · Administration</p>
+            <h1 id="management-title"><i class="ph-duotone ph-user-minus" aria-hidden="true"></i> Supprimer un membre</h1>
+            <p>Vérifiez le compte avant de confirmer sa suppression.</p>
+        </div>
+        <a asp-controller="Admin" asp-action="Index" class="btn management-back-link"><i class="ph-duotone ph-arrow-left" aria-hidden="true"></i> Retour à l’Espace Admin</a>
+    </section>
+
+    @if (TempData["ErrorMessage"] is string errorMessage)
+    {
+        <div class="alert alert-danger" role="alert">@errorMessage</div>
+    }
+
+    <section class="management-detail-card management-delete-card" aria-labelledby="delete-title">
+        <div class="management-warning"><i class="ph-duotone ph-warning" aria-hidden="true"></i><span>Cette action est définitive.</span></div>
+        <h2 id="delete-title">Supprimer ce compte ?</h2>
+        <p class="management-delete-copy">Confirmez-vous la suppression du compte <strong>@(Model.Email ?? Model.UserName)</strong> ?</p>
+        <form asp-action="Delete" method="post">
+            <input type="hidden" name="id" value="@Model.Id" />
+            <div class="management-form-actions">
+                <button type="submit" class="btn btn-danger management-danger-button"><i class="ph-duotone ph-trash" aria-hidden="true"></i> Confirmer la suppression</button>
+                <a asp-action="Index" class="btn btn-secondary management-secondary-button">Annuler</a>
+            </div>
+        </form>
+    </section>
+</div>

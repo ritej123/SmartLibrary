@@ -1,0 +1,51 @@
+@model IEnumerable<BiblioApp.Models.Livre>
+@{
+    ViewData["Title"] = "Emprunts";
+    var emprunts = Model.ToList();
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+}
+
+<div class="admin-dashboard management-dashboard">
+    <section class="management-hero" aria-labelledby="emprunts-title">
+        <div class="management-hero-content">
+            <p class="admin-hero-eyebrow"><i class="ph-duotone ph-arrows-left-right" aria-hidden="true"></i> Espace Bibliothécaire</p>
+            <h1 id="emprunts-title"><i class="ph-duotone ph-bookmark-simple" aria-hidden="true"></i> Livres empruntés ou indisponibles</h1>
+            <p>Suivi des ouvrages actuellement indisponibles ou sans exemplaire en rayon.</p>
+        </div>
+        <a asp-action="Index" class="btn management-back-link"><i class="ph-duotone ph-arrow-left" aria-hidden="true"></i> Retour à l’inventaire</a>
+    </section>
+
+    <div class="management-table-card">
+        @if (emprunts.Count == 0)
+        {
+            <p class="management-empty-filter">Tous les ouvrages sont actuellement disponibles.</p>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table management-table align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>Titre</th>
+                            <th>Auteur</th>
+                            <th>Exemplaires disponibles</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    @foreach (var livre in emprunts)
+                    {
+                        <tr>
+                            <td class="management-emphasis">@livre.Titre</td>
+                            <td>@livre.Auteur</td>
+                            <td><span class="management-status is-unavailable">@livre.NombreDisponibles</span></td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</div>

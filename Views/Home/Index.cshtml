@@ -1,0 +1,137 @@
+@{
+    ViewData["Title"] = "Accueil";
+    ViewData["HideSidebar"] = true;
+}
+
+<div class="rose-home">
+    <section class="rose-home-hero" aria-labelledby="home-hero-title">
+        <div class="rose-home-copy">
+            <span class="rose-eyebrow"><i class="ph-duotone ph-sparkle" aria-hidden="true"></i> Votre bibliothèque, en toute simplicité</span>
+            <h1 id="home-hero-title">La prochaine belle histoire <span class="rose-serif-accent">vous attend.</span></h1>
+            <p>Explorez notre catalogue, découvrez les ouvrages disponibles et retrouvez en quelques instants le livre qui vous ressemble.</p>
+
+            <form asp-controller="Livres" asp-action="Index" method="get" class="rose-home-search" role="search">
+                <label class="visually-hidden" for="home-book-search">Rechercher un livre ou un auteur</label>
+                <i class="ph-duotone ph-magnifying-glass" aria-hidden="true"></i>
+                <input id="home-book-search" type="search" name="q" placeholder="Un titre, un auteur, un ISBN..." />
+                <button type="submit" class="btn rose-home-search-button">Rechercher</button>
+            </form>
+
+            <div class="rose-hero-actions">
+                <a asp-controller="Livres" asp-action="Index" class="btn rose-btn-primary">
+                    <i class="ph-duotone ph-books" aria-hidden="true"></i>
+                    <span>Explorer le catalogue</span>
+                </a>
+                @if (User.IsInRole("Admin"))
+                {
+                    <a asp-controller="Admin" asp-action="Index" class="btn rose-btn-outline">
+                        <i class="ph-duotone ph-squares-four" aria-hidden="true"></i>
+                        <span>Mon espace</span>
+                    </a>
+                }
+                else if (User.IsInRole("Bibliothecaire"))
+                {
+                    <a asp-controller="Bibliothecaire" asp-action="Index" class="btn rose-btn-outline">
+                        <i class="ph-duotone ph-stack" aria-hidden="true"></i>
+                        <span>Mon inventaire</span>
+                    </a>
+                }
+                else if (User.IsInRole("Lecteur"))
+                {
+                    <a asp-controller="Lecteur" asp-action="Index" class="btn rose-btn-outline">
+                        <i class="ph-duotone ph-book-bookmark" aria-hidden="true"></i>
+                        <span>Mon espace lecteur</span>
+                    </a>
+                }
+                else if (User.IsInRole("Membre"))
+                {
+                    <a asp-controller="Membre" asp-action="Index" class="btn rose-btn-outline">
+                        <i class="ph-duotone ph-bookmark-simple" aria-hidden="true"></i>
+                        <span>Mon espace membre</span>
+                    </a>
+                }
+                else if (User.Identity?.IsAuthenticated != true)
+                {
+                    <a asp-controller="Account" asp-action="Login" class="btn rose-btn-outline">
+                        <i class="ph-duotone ph-sign-in" aria-hidden="true"></i>
+                        <span>Se connecter</span>
+                    </a>
+                }
+            </div>
+            <div class="rose-home-note">
+                <i class="ph-duotone ph-check-circle" aria-hidden="true"></i>
+                <span>Consultez les disponibilités avant de vous déplacer</span>
+            </div>
+        </div>
+
+        <div class="rose-home-art" aria-hidden="true">
+            <div class="rose-art-orbit rose-art-orbit-one"></div>
+            <div class="rose-art-orbit rose-art-orbit-two"></div>
+            <div class="rose-art-spark rose-art-spark-one">✦</div>
+            <div class="rose-art-spark rose-art-spark-two">✧</div>
+            <div class="rose-art-books">
+                <div class="rose-art-book rose-art-book-one"><span>ROMANS</span><i></i></div>
+                <div class="rose-art-book rose-art-book-two"><span>RÉCITS</span><i></i></div>
+                <div class="rose-art-book rose-art-book-three"><span>CLASSIQUES</span><i></i></div>
+                <div class="rose-art-book rose-art-book-four"><span>POÉSIE</span><i></i></div>
+            </div>
+            <div class="rose-art-caption">
+                <span class="rose-art-caption-icon"><i class="ph-duotone ph-book-open-text"></i></span>
+                <span><strong>Un monde à parcourir</strong><small>À chacun son prochain coup de cœur</small></span>
+            </div>
+        </div>
+    </section>
+
+    <section class="rose-home-discover" aria-labelledby="home-discover-title">
+        <div class="rose-home-section-heading">
+            <div>
+                <p class="rose-kicker"><i class="ph-duotone ph-compass" aria-hidden="true"></i> Bienvenue chez vous</p>
+                <h2 id="home-discover-title">La lecture, sans détour.</h2>
+            </div>
+            <p>Tout ce qu’il faut pour trouver un livre et profiter pleinement de la bibliothèque.</p>
+        </div>
+
+        <div class="rose-bento-grid">
+            <article class="rose-feature-card">
+                <span class="rose-icon-badge"><i class="ph-duotone ph-magnifying-glass" aria-hidden="true"></i></span>
+                <h3>Trouvez votre prochain livre</h3>
+                <p>Parcourez le catalogue et recherchez par titre, auteur ou ISBN pour aller droit à l’essentiel.</p>
+                <a asp-controller="Livres" asp-action="Index" class="rose-feature-link">Voir le catalogue <i class="ph-duotone ph-arrow-right" aria-hidden="true"></i></a>
+            </article>
+            <article class="rose-feature-card">
+                <span class="rose-icon-badge"><i class="ph-duotone ph-bookmark-simple" aria-hidden="true"></i></span>
+                <h3>Vérifiez les disponibilités</h3>
+                <p>Consultez l’état des ouvrages et le nombre d’exemplaires disponibles dans leur fiche.</p>
+                <a asp-controller="Livres" asp-action="Index" class="rose-feature-link">Découvrir les ouvrages <i class="ph-duotone ph-arrow-right" aria-hidden="true"></i></a>
+            </article>
+            <article class="rose-feature-card">
+                <span class="rose-icon-badge"><i class="ph-duotone ph-squares-four" aria-hidden="true"></i></span>
+                <h3>Un espace adapté à votre rôle</h3>
+                <p>Lecteurs, membres et équipes retrouvent leurs outils depuis une navigation claire et dédiée.</p>
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    if (User.IsInRole("Admin"))
+                    {
+                        <a asp-controller="Admin" asp-action="Index" class="rose-feature-link">Accéder à mon espace <i class="ph-duotone ph-arrow-right" aria-hidden="true"></i></a>
+                    }
+                    else if (User.IsInRole("Bibliothecaire"))
+                    {
+                        <a asp-controller="Bibliothecaire" asp-action="Index" class="rose-feature-link">Accéder à mon espace <i class="ph-duotone ph-arrow-right" aria-hidden="true"></i></a>
+                    }
+                    else if (User.IsInRole("Lecteur"))
+                    {
+                        <a asp-controller="Lecteur" asp-action="Index" class="rose-feature-link">Accéder à mon espace <i class="ph-duotone ph-arrow-right" aria-hidden="true"></i></a>
+                    }
+                    else if (User.IsInRole("Membre"))
+                    {
+                        <a asp-controller="Membre" asp-action="Index" class="rose-feature-link">Accéder à mon espace <i class="ph-duotone ph-arrow-right" aria-hidden="true"></i></a>
+                    }
+                }
+                else
+                {
+                    <a asp-controller="Account" asp-action="Login" class="rose-feature-link">Se connecter <i class="ph-duotone ph-arrow-right" aria-hidden="true"></i></a>
+                }
+            </article>
+        </div>
+    </section>
+</div>

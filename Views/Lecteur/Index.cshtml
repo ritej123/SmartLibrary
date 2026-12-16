@@ -1,0 +1,35 @@
+@{
+    ViewData["Title"] = "Espace lecteur";
+}
+
+<div class="space-shell">
+    <section class="space-banner" aria-labelledby="lecteur-title">
+        <div>
+            <p class="space-eyebrow"><i class="ph-duotone ph-book-bookmark me-1" aria-hidden="true"></i> BiblioApp · Lecteur</p>
+            <h1 id="lecteur-title">Espace lecteur</h1>
+            <p>Vous êtes connecté avec le rôle Lecteur. Parcourez le catalogue et consultez les disponibilités.</p>
+        </div>
+        <a asp-controller="Livres" asp-action="Index" class="btn rose-btn-white">
+            <i class="ph-duotone ph-books" aria-hidden="true"></i>
+            <span>Explorer les livres</span>
+        </a>
+    </section>
+
+    <div class="rose-bento-grid">
+        <article class="rose-feature-card">
+            <span class="rose-icon-badge"><i class="ph-duotone ph-books" aria-hidden="true"></i></span>
+            <h2>Catalogue complet</h2>
+            <p>Filtrez les ouvrages disponibles et consultez chaque fiche détaillée avec son ISBN et ses exemplaires.</p>
+        </article>
+        <article class="rose-feature-card">
+            <span class="rose-icon-badge"><i class="ph-duotone ph-magnifying-glass" aria-hidden="true"></i></span>
+            <h2>Recherche rapide</h2>
+            <p>Trouvez instantanément un titre ou un auteur depuis la barre de recherche du catalogue.</p>
+        </article>
+        <article class="rose-feature-card">
+            <span class="rose-icon-badge"><i class="ph-duotone ph-shield-check" aria-hidden="true"></i></span>
+            <h2>Profil vérifié</h2>
+            <p>Votre session est active et sécurisée pour consulter les ressources de la bibliothèque.</p>
+        </article>
+    </div>
+</div>

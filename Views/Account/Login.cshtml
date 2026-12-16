@@ -1,0 +1,88 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Connexion";
+    Layout = "~/Views/Shared/_AuthLayout.cshtml";
+}
+
+<div class="rose-auth-stage">
+    <div class="rose-auth-shell">
+        <section class="rose-auth-panel" aria-labelledby="login-title">
+            <div class="rose-auth-form-head">
+                <a class="rose-auth-mobile-brand" asp-controller="Home" asp-action="Index">
+                    <span class="rose-auth-brand-badge"><i class="ph-duotone ph-book-open" aria-hidden="true"></i></span>
+                    <span>BiblioApp</span>
+                </a>
+                <p class="rose-auth-kicker"><i class="ph-duotone ph-sparkle" aria-hidden="true"></i> Accès sécurisé</p>
+                <h1 id="login-title">Connexion à votre espace</h1>
+                <p>Saisissez vos identifiants pour ouvrir votre session BiblioApp.</p>
+            </div>
+
+            <form asp-action="Login" method="post" class="login-form">
+                <div asp-validation-summary="ModelOnly" class="login-validation-summary" role="alert"></div>
+
+                <div class="login-field">
+                    <label asp-for="Email" class="form-label"></label>
+                    <div class="login-input-wrap">
+                        <i class="ph-duotone ph-envelope" aria-hidden="true"></i>
+                        <input asp-for="Email" class="form-control" type="email" autocomplete="username" placeholder="nom@exemple.fr" />
+                    </div>
+                    <span asp-validation-for="Email" class="login-field-error"></span>
+                </div>
+
+                <div class="login-field">
+                    <label asp-for="Password" class="form-label"></label>
+                    <div class="login-input-wrap login-password-wrap">
+                        <i class="ph-duotone ph-key" aria-hidden="true"></i>
+                        <input asp-for="Password" class="form-control" autocomplete="current-password" placeholder="Saisissez votre mot de passe" />
+                        <button class="login-password-toggle" type="button" data-password-toggle aria-label="Afficher le mot de passe" aria-controls="Password">
+                            <i class="ph-duotone ph-eye" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                    <span asp-validation-for="Password" class="login-field-error"></span>
+                </div>
+
+                <div class="login-options">
+                    <div class="form-check">
+                        <input asp-for="RememberMe" class="form-check-input" />
+                        <label asp-for="RememberMe" class="form-check-label"></label>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn login-submit-button">
+                    <span class="login-submit-label">Se connecter</span>
+                    <span class="login-submit-spinner" aria-hidden="true"></span>
+                    <i class="ph-duotone ph-arrow-right" aria-hidden="true"></i>
+                </button>
+            </form>
+
+            <div class="login-card-footer">
+                <a asp-controller="Home" asp-action="Index"><i class="ph-duotone ph-arrow-left" aria-hidden="true"></i> Retour à l’accueil</a>
+                <span class="login-legal-pill"><i class="ph-duotone ph-shield-check" aria-hidden="true"></i> Protégé</span>
+            </div>
+        </section>
+
+        <aside class="rose-auth-aside" aria-label="Présentation BiblioApp">
+            <a class="rose-auth-brand" asp-controller="Home" asp-action="Index">
+                <span class="rose-auth-brand-badge"><i class="ph-duotone ph-book-open" aria-hidden="true"></i></span>
+                <span>BiblioApp</span>
+            </a>
+
+            <div class="rose-auth-copy">
+              
+                <h2>Une gestion <span class="rose-auth-serif">harmonieuse</span> de votre fonds.</h2>
+                <p>Catalogue, exemplaires, emprunts et membres réunis dans une interface claire sans surcharge visuelle.</p>
+            </div>
+
+            <ul class="rose-auth-list">
+                <li><i class="ph-duotone ph-books" aria-hidden="true"></i><span>Catalogue et fiches détaillées</span></li>
+                <li><i class="ph-duotone ph-users-three" aria-hidden="true"></i><span>Gestion des comptes et rôles</span></li>
+                <li><i class="ph-duotone ph-shield-check" aria-hidden="true"></i><span>Contrôle d’accès sécurisé</span></li>
+            </ul>
+        </aside>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/login.js" asp-append-version="true"></script>
+}

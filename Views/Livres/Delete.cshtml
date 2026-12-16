@@ -1,0 +1,41 @@
+@model BiblioApp.Models.Livre
+@{
+    ViewData["Title"] = "Supprimer un livre";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+}
+
+<div class="admin-dashboard management-dashboard">
+    <section class="management-hero" aria-labelledby="management-title">
+        <div class="management-hero-content">
+            <p class="admin-hero-eyebrow"><i class="ph-duotone ph-book-open" aria-hidden="true"></i> Bibliothèque · Catalogue</p>
+            <h1 id="management-title"><i class="ph-duotone ph-trash" aria-hidden="true"></i> Supprimer un livre</h1>
+            <p>Vérifiez l’ouvrage avant de confirmer sa suppression.</p>
+        </div>
+        <a asp-action="Index" class="btn management-back-link"><i class="ph-duotone ph-arrow-left" aria-hidden="true"></i> Retour à la liste</a>
+    </section>
+
+    <section class="management-detail-card management-delete-card" aria-labelledby="delete-title">
+        <div class="management-warning"><i class="ph-duotone ph-warning" aria-hidden="true"></i><span>Cette action est définitive.</span></div>
+        <h2 id="delete-title">Supprimer ce livre ?</h2>
+        <dl class="management-detail-grid management-delete-details">
+            <div class="management-detail-item">
+                <dt>@Html.DisplayNameFor(m => m.Titre)</dt>
+                <dd>@Model.Titre</dd>
+            </div>
+            <div class="management-detail-item">
+                <dt>@Html.DisplayNameFor(m => m.Auteur)</dt>
+                <dd>@Model.Auteur</dd>
+            </div>
+        </dl>
+        <form asp-action="Delete" method="post">
+            <input type="hidden" asp-for="Id" />
+            <div class="management-form-actions">
+                <button type="submit" class="btn btn-danger management-danger-button"><i class="ph-duotone ph-trash" aria-hidden="true"></i> Confirmer la suppression</button>
+                <a asp-action="Index" class="btn btn-secondary management-secondary-button">Annuler</a>
+            </div>
+        </form>
+    </section>
+</div>

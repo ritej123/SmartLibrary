@@ -1,0 +1,79 @@
+@model IEnumerable<BiblioApp.Models.Livre>
+@{
+    ViewData["Title"] = "Inventaire bibliothécaire";
+    var livres = Model.ToList();
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+}
+
+<div class="admin-dashboard management-dashboard">
+    <section class="management-hero" aria-labelledby="biblio-title">
+        <div class="management-hero-content">
+            <p class="admin-hero-eyebrow"><i class="ph-duotone ph-stack" aria-hidden="true"></i> Espace Bibliothécaire</p>
+            <h1 id="biblio-title"><i class="ph-duotone ph-books" aria-hidden="true"></i> Gestion de l’inventaire</h1>
+            <p>Administrez les ouvrages, les exemplaires disponibles et suivez les emprunts en cours.</p>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+            <a asp-action="Emprunts" class="btn management-back-link"><i class="ph-duotone ph-arrows-left-right" aria-hidden="true"></i> Voir les emprunts</a>
+            <a asp-action="Create" class="btn admin-hero-action"><i class="ph-duotone ph-plus-circle" aria-hidden="true"></i> Ajouter un livre</a>
+        </div>
+    </section>
+
+    <section aria-label="Inventaire des ouvrages">
+        <form method="get" class="management-list-toolbar">
+            <div>
+                <h2 class="management-section-title">
+                    Fonds documentaire
+                    <span class="management-count-badge">@livres.Count</span>
+                </h2>
+                <p class="management-section-subtitle">Recherchez par titre, auteur ou ISBN.</p>
+            </div>
+            <div class="management-toolbar-actions">
+                <label class="management-search">
+                    <i class="ph-duotone ph-magnifying-glass" aria-hidden="true"></i>
+                    <input type="search" name="recherche" value="@ViewBag.Recherche" class="form-control" placeholder="Rechercher par titre, auteur ou ISBN" aria-label="Rechercher par titre, auteur ou ISBN" />
+                </label>
+                <button type="submit" class="btn btn-primary management-primary-button"><i class="ph-duotone ph-magnifying-glass" aria-hidden="true"></i> Rechercher</button>
+            </div>
+        </form>
+
+        <div class="management-table-card">
+            <div class="table-responsive">
+                <table class="table management-table align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>Titre</th>
+                            <th>Auteur</th>
+                            <th>ISBN</th>
+                            <th>Exemplaires</th>
+                            <th>Disponibles</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    @foreach (var livre in livres)
+                    {
+                        <tr>
+                            <td class="management-emphasis">@livre.Titre</td>
+                            <td>@livre.Auteur</td>
+                            <td>@(string.IsNullOrWhiteSpace(livre.ISBN) ? "—" : livre.ISBN)</td>
+                            <td>@livre.NombreExemplaires</td>
+                            <td>
+                                <span class="management-status @(livre.NombreDisponibles > 0 ? "is-available" : "is-unavailable")">@livre.NombreDisponibles</span>
+                            </td>
+                            <td>
+                                <div class="management-actions">
+                                    <a asp-action="Edit" asp-route-id="@livre.Id" class="btn management-action management-action-edit"><i class="ph-duotone ph-pencil-simple" aria-hidden="true"></i><span>Modifier</span></a>
+                                    <a asp-action="Delete" asp-route-id="@livre.Id" class="btn management-action management-action-delete"><i class="ph-duotone ph-trash" aria-hidden="true"></i><span>Supprimer</span></a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+</div>

@@ -1,0 +1,62 @@
+@model BiblioApp.Models.Livre
+@{
+    ViewData["Title"] = "Détails du livre";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+}
+
+<div class="admin-dashboard management-dashboard">
+    <section class="management-hero" aria-labelledby="management-title">
+        <div class="management-hero-content">
+            <p class="admin-hero-eyebrow"><i class="ph-duotone ph-book-open" aria-hidden="true"></i> Bibliothèque · Catalogue</p>
+            <h1 id="management-title"><i class="ph-duotone ph-book-bookmark" aria-hidden="true"></i> Détails du livre</h1>
+            <p>Informations complètes sur l’ouvrage sélectionné.</p>
+        </div>
+        <a asp-action="Index" class="btn management-back-link"><i class="ph-duotone ph-arrow-left" aria-hidden="true"></i> Retour au catalogue</a>
+    </section>
+
+    <section class="management-detail-card" aria-labelledby="book-title">
+        <div class="management-detail-heading">
+            <span class="management-detail-icon"><i class="ph-duotone ph-books" aria-hidden="true"></i></span>
+            <div>
+                <p class="management-detail-kicker">Fiche du livre</p>
+                <h2 id="book-title">@Model.Titre</h2>
+            </div>
+        </div>
+        <dl class="management-detail-grid">
+            <div class="management-detail-item">
+                <dt>@Html.DisplayNameFor(m => m.Auteur)</dt>
+                <dd>@Model.Auteur</dd>
+            </div>
+            <div class="management-detail-item">
+                <dt>@Html.DisplayNameFor(m => m.AnneePublication)</dt>
+                <dd>@(Model.AnneePublication?.ToString() ?? "—")</dd>
+            </div>
+            <div class="management-detail-item">
+                <dt>@Html.DisplayNameFor(m => m.ISBN)</dt>
+                <dd>@(string.IsNullOrWhiteSpace(Model.ISBN) ? "—" : Model.ISBN)</dd>
+            </div>
+            <div class="management-detail-item">
+                <dt>@Html.DisplayNameFor(m => m.Disponible)</dt>
+                <dd><span class="management-status @(Model.Disponible ? "is-available" : "is-unavailable")">@(Model.Disponible ? "Disponible" : "Indisponible")</span></dd>
+            </div>
+            <div class="management-detail-item">
+                <dt>@Html.DisplayNameFor(m => m.NombreExemplaires)</dt>
+                <dd>@Model.NombreExemplaires</dd>
+            </div>
+            <div class="management-detail-item">
+                <dt>@Html.DisplayNameFor(m => m.NombreDisponibles)</dt>
+                <dd>@Model.NombreDisponibles</dd>
+            </div>
+        </dl>
+        <div class="management-form-actions">
+            @if (User.IsInRole("Admin"))
+            {
+                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary management-primary-button"><i class="ph-duotone ph-pencil-simple" aria-hidden="true"></i> Modifier</a>
+            }
+            <a asp-action="Index" class="btn btn-secondary management-secondary-button">Retour à la liste</a>
+        </div>
+    </section>
+</div>
